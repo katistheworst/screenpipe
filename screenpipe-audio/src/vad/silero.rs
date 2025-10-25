@@ -118,9 +118,9 @@ impl SileroVad {
 
     fn get_threshold(&self) -> f32 {
         match self.sensitivity {
-            VadSensitivity::Low => 0.7,
-            VadSensitivity::Medium => 0.5,
-            VadSensitivity::High => 0.3,
+            VadSensitivity::Low => 0.5,     // Lowered from 0.7
+            VadSensitivity::Medium => 0.3,  // Lowered from 0.5
+            VadSensitivity::High => 0.15,   // Lowered from 0.3
         }
     }
 }
@@ -156,6 +156,8 @@ impl VadEngine for SileroVad {
             debug!("SileroVad Error computing VAD: {}", e);
             anyhow::anyhow!("Vad compute error: {}", e)
         })?;
+
+        debug!("VAD probability: {:.3}, threshold: {:.3}", result.prob, threshold);
 
         let status = self.update_status(result.prob);
 

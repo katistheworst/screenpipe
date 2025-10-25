@@ -21,9 +21,9 @@ pub enum VadSensitivity {
 impl VadSensitivity {
     pub fn min_speech_ratio(&self) -> f32 {
         match self {
-            VadSensitivity::Low => 0.01,    // 1% of frames must be speech
+            VadSensitivity::Low => 0.2,     // 20% of frames must be speech (less sensitive)
             VadSensitivity::Medium => 0.05, // 5% of frames must be speech
-            VadSensitivity::High => 0.2,    // 20% of frames must be speech
+            VadSensitivity::High => 0.01,   // 1% of frames must be speech (more sensitive)
         }
     }
 }
@@ -42,9 +42,9 @@ pub trait VadEngine: Send {
 }
 
 const FRAME_HISTORY: usize = 10; // Number of frames to consider for decision
-const SPEECH_THRESHOLD: f32 = 0.5;
-const SILENCE_THRESHOLD: f32 = 0.35;
-const SPEECH_FRAME_THRESHOLD: usize = 3; // Minimum number of frames above SPEECH_THRESHOLD to consider as speech
+const SPEECH_THRESHOLD: f32 = 0.3;  // Lowered from 0.5 for better detection
+const SILENCE_THRESHOLD: f32 = 0.2; // Lowered from 0.35
+const SPEECH_FRAME_THRESHOLD: usize = 2; // Lowered from 3 - require fewer speech frames
 
 lazy_static! {
     static ref MODEL_PATH: Mutex<Option<PathBuf>> = Mutex::new(None);

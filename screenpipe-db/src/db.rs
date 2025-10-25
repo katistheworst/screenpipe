@@ -58,8 +58,18 @@ impl DatabaseManager {
             .connect(&connection_string)
             .await?;
 
-        // Enable WAL mode
+        // Enable WAL mode for better concurrency
         sqlx::query("PRAGMA journal_mode = WAL;")
+            .execute(&pool)
+            .await?;
+
+        // Set busy timeout to 30 seconds to avoid "database is locked" errors
+        sqlx::query("PRAGMA busy_timeout = 30000;")
+            .execute(&pool)
+            .await?;
+
+        // Use NORMAL synchronous mode for better performance while maintaining safety with WAL
+        sqlx::query("PRAGMA synchronous = NORMAL;")
             .execute(&pool)
             .await?;
 
