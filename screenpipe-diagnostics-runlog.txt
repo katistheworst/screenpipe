@@ -1,0 +1,86 @@
+Get-PnpDevice: C:\Users\karin\OneDrive\Documents\GitHub\screenpipe\screenpipe-diagnostics.ps1:26:1
+Line |
+  26 |  Get-PnpDevice -Class 'Sound,VideoAndGameControllers' -Status OK | Sel .
+     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | No matching Win32_PnPEntity objects found
+     | by CIM query for instances of the
+     | ROOT\cimv2\Win32_PnPEntity class on the 
+     | CIM server: SELECT * FROM Win32_PnPEntity
+     | WHERE ((PNPClass =
+     | 'Sound,VideoAndGameControllers')) AND
+     | ((Status = 'OK')). Verify query
+     | parameters and retry.
+Try: C:\Users\karin\OneDrive\Documents\GitHub\screenpipe\screenpipe-diagnostics.ps1:35:14
+Line |
+  35 |  'cargo: ' + (Try { (where.exe cargo) -join ';' } Catch { 'not-found'  .
+     |               ~~~
+     | The term 'Try' is not recognized as a
+     | name of a cmdlet, function, script file,
+     | or executable program. Check the spelling
+     | of the name, or if a path was included,
+     | verify that the path is correct and try
+     | again.
+Try: C:\Users\karin\OneDrive\Documents\GitHub\screenpipe\screenpipe-diagnostics.ps1:36:15
+Line |
+  36 |  'rustup: ' + (Try { (where.exe rustup) -join ';' } Catch { 'not-found .
+     |                ~~~
+     | The term 'Try' is not recognized as a
+     | name of a cmdlet, function, script file,
+     | or executable program. Check the spelling
+     | of the name, or if a path was included,
+     | verify that the path is correct and try
+     | again.
+Try: C:\Users\karin\OneDrive\Documents\GitHub\screenpipe\screenpipe-diagnostics.ps1:37:18
+Line |
+  37 |  'cl (MSVC): ' + (Try { (where.exe cl) -join ';' } Catch { 'not-found' .
+     |                   ~~~
+     | The term 'Try' is not recognized as a
+     | name of a cmdlet, function, script file,
+     | or executable program. Check the spelling
+     | of the name, or if a path was included,
+     | verify that the path is correct and try
+     | again.
+Try: C:\Users\karin\OneDrive\Documents\GitHub\screenpipe\screenpipe-diagnostics.ps1:38:21
+Line |
+  38 |  'where cl.exe: ' + (Try { (where.exe cl.exe) -join ';' } Catch { 'not .
+     |                      ~~~
+     | The term 'Try' is not recognized as a
+     | name of a cmdlet, function, script file,
+     | or executable program. Check the spelling
+     | of the name, or if a path was included,
+     | verify that the path is correct and try
+     | again.
+Try: C:\Users\karin\OneDrive\Documents\GitHub\screenpipe\screenpipe-diagnostics.ps1:39:12
+Line |
+  39 |  'bun: ' + (Try { (where.exe bun) -join ';' } Catch { 'not-found' }) | .
+     |             ~~~
+     | The term 'Try' is not recognized as a
+     | name of a cmdlet, function, script file,
+     | or executable program. Check the spelling
+     | of the name, or if a path was included,
+     | verify that the path is correct and try
+     | again.
+Try: C:\Users\karin\OneDrive\Documents\GitHub\screenpipe\screenpipe-diagnostics.ps1:40:13
+Line |
+  40 |  'node: ' + (Try { (where.exe node) -join ';' } Catch { 'not-found' }) .
+     |              ~~~
+     | The term 'Try' is not recognized as a
+     | name of a cmdlet, function, script file,
+     | or executable program. Check the spelling
+     | of the name, or if a path was included,
+     | verify that the path is correct and try
+     | again.
+Join-Path: C:\Users\karin\OneDrive\Documents\GitHub\screenpipe\screenpipe-diagnostics.ps1:44:24
+Line |
+  44 |  $ffmpegPkg = Join-Path $env:VCPKG_ROOT 'packages\ffmpeg_x64-windows\t .
+     |                         ~~~~~~~~~~~~~~~
+     | Cannot bind argument to parameter 'Path'
+     | because it is null.
+Test-Path: C:\Users\karin\OneDrive\Documents\GitHub\screenpipe\screenpipe-diagnostics.ps1:45:23
+Line |
+  45 |  'ffmpeg present: ' + (Test-Path $ffmpegPkg) | Out-File $out -Append
+     |                        ~~~~~~~~~~~~~~~~~~~~
+     | Value cannot be null. (Parameter 'The
+     | provided Path argument was null or an
+     | empty collection.')
+Diagnostics collected to: C:\Users\karin\AppData\Local\Temp\screenpipe-diagnostics.txt
