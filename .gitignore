@@ -16,6 +16,13 @@
 .vscode/
 *.rs.bk
 
+# Local assistant/editor state
+.claude/
+.cursor/
+
+# Windows accidental device-name file
+nul
+
 # act cli
 .secrets
 
@@ -33,6 +40,9 @@ pnpm-lock.yaml
 
 # Ignore onnxruntime-win-x64-gpu libraries
 onnxruntime-win-x64-gpu*/
+
+# Avoid committing large local ORT download artifacts
+screenpipe-audio/onnxruntime-win-x64-gpu-1.19.2.zip
 
 # ignore environment variables
 .env
